@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Short Enquiry — Quantumclicks</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Quantumclicks</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <div id="app"></div>
+      <p class="muted" style="text-align:center;margin-top:18px">
+        Your answers save automatically on this device, so you can close the tab and come back.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2025–2026 Quantum Clicks. All rights reserved. &nbsp;|&nbsp; quantumclicks.com.au
+  </footer>
+
+  <script src="js/schema-short.js"></script>
+  <script src="js/form-engine.js"></script>
+  <script>QCForm.mount(window.QC_SCHEMA_SHORT, document.getElementById('app'));</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank you — Quantumclicks</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"><span class="dot"></span>Quantumclicks</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <div class="card center">
+
+        <div class="tick"><i></i></div>
+
+        <h1>Thank you — we have got it</h1>
+        <p class="sub" id="lead">
+          Your enquiry has been saved. We will review it within one business day and come back to you
+          with a proposed scope, timeline, and investment range.
+        </p>
+
+        <div class="ref-box">
+          <div class="label">Your reference number</div>
+          <div class="value" id="reference">—</div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <span><b>We read your answers</b>Within one business day, a real person goes through everything you told us.</span>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <span><b>We prepare your proposal</b>Scope, timeline, and investment range — built around what you actually need.</span>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <span><b>We book a 20-minute call</b>We walk you through the proposal and answer any questions.</span>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:24px">
+          Quote your reference number if you need to get in touch:
+          <a href="mailto:hello@quantumclicks.com.au" style="color:var(--violet);font-weight:600">hello@quantumclicks.com.au</a>
+        </p>
+
+        <a class="btn primary full" style="margin-top:18px" href="index.html">Back to home</a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2025–2026 Quantum Clicks. All rights reserved. &nbsp;|&nbsp; quantumclicks.com.au &nbsp;|&nbsp; Melbourne VIC 3000
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var reference = params.get('ref');
+
+      if (!reference) {
+        document.getElementById('reference').textContent = 'Not available';
+        return;
+      }
+
+      document.getElementById('reference').textContent = reference;
+
+      // Confirm against the server that the row really was written, so the
+      // page never claims success on the strength of a URL alone.
+      fetch('/api/enquiry/' + encodeURIComponent(reference))
+        .then(function (response) { return response.json(); })
+        .then(function (body) {
+          if (!body.ok) throw new Error('not found');
+          if (body.submission.business_name) {
+            document.getElementById('lead').textContent =
+              'Thanks ' + body.submission.business_name +
+              ' — your enquiry has been saved. We will review it within one business day and come back to you with a proposed scope, timeline, and investment range.';
+          }
+        })
+        .catch(function () {
+          document.getElementById('lead').textContent =
+            'We could not verify this reference number. If you did not see a confirmation, please email hello@quantumclicks.com.au.';
+        });
+    })();
+  </script>
+</body>
+</html>
